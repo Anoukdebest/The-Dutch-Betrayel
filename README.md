@@ -6,8 +6,8 @@ Weerwolven met een nederlandse draai eraan
 [De klanten zijn over het algemeen tienners, ze moeten het spel The Dutch-Betrayal kunnen spelen. Dit spel is gebasseerd op weerwolven.]
 
 ## Hoofdissues
-- [D) Klantvraag en ontwerp](https://github.com/TEAM/REPO/issues/NUMMER-D)
-- [E) Bouw en eerste tests](https://github.com/TEAM/REPO/issues/NUMMER-E)
+- [D) Klantvraag en ontwerp](https://github.com/Anoukdebest/The-Dutch-Betrayel/issues/7)
+- [E) Bouw en eerste tests](https://github.com/Anoukdebest/The-Dutch-Betrayel/issues/8)
 - [I) Verbetering en hertests](https://github.com/TEAM/REPO/issues/NUMMER-I)
 - [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
 
