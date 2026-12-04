@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e19">
+  <title>Wakkerdam: The Dutch Betrayal</title>
+  <style>
+    /* 01. Basis en kleuren */
+    :root{color-scheme:dark;--bg:#0a0e19;--panel:#111827;--panel-dark:#0c1220;--gold:#f2bc63;--line:#624523;--text:#f4efe6;--muted:#a9b2c4;--red:#e77b76;--green:#75d6a5;--purple:#b7a5ff;--radius:13px}
+    *{box-sizing:border-box}
+    html{scrollbar-color:#694821 #0b101c;scrollbar-width:thin}
+    body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,sans-serif}
+    button,input,select{font:inherit;color:inherit}
+    button,a,input,select{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    a{color:inherit;text-decoration:none}
+    [hidden]{display:none!important}
+    h1,h2,h3,p{margin:0}
+    h1,h2{font-family:Georgia,serif}
+    h3{font-size:13px}
+    small,.muted{color:var(--muted);font-size:12px}
+    .eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+    .row{display:flex;align-items:center;gap:9px}
+    .spread{display:flex;align-items:center;justify-content:space-between;gap:9px}
+    .stack{display:grid;gap:12px}
+    .panel{background:#111827ef;border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-width:0;box-shadow:0 8px 26px #0003}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:37px;padding:8px 13px;border:1px solid #76562c;background:#211b16;border-radius:8px;color:#f3d9b2;font-weight:750;transition:background .15s,border-color .15s}
+    .btn:hover:not(:disabled){background:#38291b;border-color:var(--gold)}
+    .btn.primary{background:var(--gold);border-color:var(--gold);color:#27190b}
+    .btn.primary:hover:not(:disabled){background:#ffd085}
+    .btn.danger{background:#681f25;border-color:#ab4549;color:#fff1ec}
+    .btn.danger:hover:not(:disabled){background:#8c292e}
+    .btn.quiet{background:#111827;border-color:#334155;color:#c6cedd}
+    .btn.active{border-color:var(--gold);background:#372719;color:var(--gold)}
+    .btn.full{width:100%}
+    .field{display:grid;gap:6px}
+    .field label{font-size:11px;font-weight:750;color:#e3cda9}
+    .field input,.field select,.chat-input input{width:100%;min-width:0;border:1px solid #4a4650;background:#0a101c;border-radius:8px;padding:10px 12px;color:var(--text)}
+    .error{padding:9px 11px;background:#401e26;border:1px solid #a54349;color:#ffd2cb;border-radius:8px;font-size:12px}
+    .pill{border:1px solid #67502f;background:#201b18;color:#efca8c;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+    .good{color:var(--green)}
+    .bad{color:var(--red)}
+    /* 02. Landschap en navigatie */
+    #landscape{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#352b2c55,transparent 60%),linear-gradient(#0b152d,#181d32 62%,#070b13);transition:background .4s}
+    .night #landscape{background:radial-gradient(ellipse at 50% 20%,#59222d50,transparent 55%),linear-gradient(#070817,#0e1328 65%,#070b13)}
+    #landscape svg{width:100%;height:100%;opacity:.75}
+    .moon{fill:#dab16b;opacity:.22;transition:fill .4s}
+    .night .moon{fill:#e25e60}
+    .mill-sail{transform-origin:0 0;animation:spin 34s linear infinite}
+    .mill-sail.reverse{animation-direction:reverse;animation-duration:43s}
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+    .topbar{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:11px 18px;background:#0e1421f5;border-bottom:1px solid #674b2b}
+    .topbar .brand{text-align:center}
+    .brand h1{font-size:clamp(18px,2.4vw,27px);line-height:1.15;letter-spacing:.04em;color:var(--gold)}
+    .brand small{font-size:10px}
+    .topbar .right{justify-content:flex-end}
+    .topbar .home{font-size:12px;color:#cfb99a}
+    .topbar .home:hover{color:#fff}
+    .topbar .icon-btn{min-width:36px;padding:7px}
+    .night #phase-pill{color:var(--purple);border-color:#6556a0;background:#201c3c}
+    /* 03. Startscherm en wachtkamer */
+    .lobby-wrap{min-height:calc(100svh - 72px);display:grid;place-items:center;padding:24px 16px}
+    .lobby{width:min(100%,490px);background:#111827f7;border:1px solid #956a35;border-radius:20px;padding:24px;box-shadow:0 25px 100px #0008}
+    .lobby h2{color:#f7d8a4;font-size:29px;line-height:1.1;margin:7px 0}
+    .lobby .intro{color:var(--muted);font-size:13px;margin-bottom:18px}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .mode{padding:13px 8px;display:grid;gap:4px;justify-items:center;text-align:center}
+    .mode strong{font-size:13px}
+    .mode small{font-size:10px}
+    .mode .symbol{font-size:23px}
+    .hint{padding:10px 12px;border:1px solid #51422e;background:#231e18;border-radius:8px;color:#e9cfaa;font-size:12px}
+    .room-code{font:800 30px/1.2 ui-monospace,monospace;letter-spacing:.16em;color:var(--gold)}
+    .roster{max-height:180px;overflow:auto;display:grid;gap:5px}
+    .roster div{padding:7px 10px;background:#0a101c;border-radius:6px}
+    .checkline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#d4d8e2}
+    .checkline input{accent-color:var(--gold)}
+    /* 04. Spelbord, kaarten en kampvuur */
+    .game-layout{display:grid;grid-template-columns:225px minmax(0,1fr) 292px;gap:12px;padding:12px;height:calc(100svh - 66px);max-width:1800px;margin:auto}
+    .leftbar,.rightbar{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+    .leftbar{overflow-y:auto}
+    .presenter{text-align:center}
+    .presenter .portrait{width:64px;height:64px;margin:6px auto;border:1px solid #946933;border-radius:50%;background:#2b211b;overflow:hidden}
+    .portrait svg,.avatar svg{display:block;width:100%;height:100%}
+    .presenter strong{display:block;color:#f1d0a1;margin:4px 0 8px}
+    .role-panel{flex:1;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .role-panel .portrait{width:83px;height:83px;border:1px solid #9a6f36;border-radius:12px;background:#20212c}
+    .role-panel h2{color:var(--gold);font-size:20px}
+    .role-info{text-align:left;background:#0c1220;padding:11px;border:1px solid #58442d;border-radius:9px;width:100%;font-size:12px}
+    .role-info strong{display:block;color:var(--gold);margin-bottom:5px}
+    .role-info .btn{font-size:11px;margin:6px 0}
+    .board{position:relative;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0;background:radial-gradient(ellipse at center,#a15c1919,transparent 70%),#0a101dc4;padding:14px}
+    .board-heading{font-size:11px;color:var(--muted);text-align:center}
+    .card-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+    .player-card{position:relative;min-width:0;aspect-ratio:.77;min-height:122px;max-height:190px;perspective:900px;cursor:pointer}
+    .card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s}
+    .player-card.flipped .card-inner{transform:rotateY(180deg)}
+    .card-front,.card-back{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #71502c;border-radius:10px;overflow:hidden;background:#101827;display:flex;flex-direction:column}
+    .card-front:hover{border-color:var(--gold)}
+    .player-card.mine .card-front{border:2px solid var(--gold)}
+    .player-card.action .card-front{border:2px solid var(--purple);box-shadow:0 0 12px #8474e950}
+    .player-card.dead{filter:grayscale(.45);opacity:.62}
+    .player-card.dead .card-front{border-color:#a04c49}
+    .card-badges{position:absolute;inset:5px 5px auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;z-index:1;gap:2px}
+    .card-badges span{background:#0b0f18de;border:1px solid #72562f;border-radius:4px;padding:1px 3px;white-space:nowrap}
+    .card-badges .count{color:#fff;background:#8e3535;border-color:#b75d5d}
+    .card-badges .self{color:#272018;background:var(--gold)}
+    .avatar{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,var(--avatar-tint,#334155),#0b111c 75%);padding:19px 6px 4px}
+    .avatar svg{max-width:76px;max-height:76px}
+    .unknown{width:42px;height:42px;border-radius:50%;border:1px solid #6c5230;background:#0b111c;display:grid;place-items:center;color:#b9a17f;font-size:21px}
+    .card-label{background:#181713;padding:5px;text-align:center;min-width:0;border-top:1px solid #654622}
+    .card-label strong,.card-label small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .card-label strong{font-size:11px}
+    .card-label small{font-size:9px;color:#bba88b;line-height:1.3}
+    .card-action{width:100%;margin-top:4px;border:1px solid #89504a;border-radius:4px;background:#50262a;color:#ffe4dd;font-size:10px;padding:3px 1px;font-weight:750;line-height:1.2}
+    .card-action:hover{background:#853e40}
+    .card-action.selected{background:#d1a153;color:#1b140b;border-color:var(--gold)}
+    .card-action.power{background:#51458f;border-color:#8271ce;color:#fff}
+    .card-status{font-size:9px;color:var(--muted);margin-top:4px;min-height:16px}
+    .card-back{transform:rotateY(180deg);align-items:center;justify-content:center;gap:10px;background:repeating-linear-gradient(45deg,#161620,#161620 9px,#191a25 9px,#191a25 18px);color:var(--gold);text-align:center;padding:7px}
+    .card-back .wolf{font-size:30px}
+    .card-back span{font-size:9px}
+    .fire-area{position:relative;display:grid;justify-items:center;padding:7px 0;isolation:isolate}
+    .fire-area:before{content:"";position:absolute;inset:0 20%;z-index:-1;background:radial-gradient(ellipse,#d56c283b,transparent 70%)}
+    .fire-area svg{width:105px;height:82px;filter:drop-shadow(0 0 13px #d76b3d90)}
+    .fire-flame{transform-origin:center bottom;animation:flicker 1.3s ease-in-out infinite alternate}
+    @keyframes flicker{
+      to{transform:scale(.88,.96);opacity:.85}
+    }
+    .fire-area span{font-size:10px;letter-spacing:.09em;color:#e0bb83;text-align:center}
+    /* 05. Status, logboek, chat en meldingen */
+    .status-grid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .timer{font:750 27px/1.1 ui-monospace,monospace;color:var(--gold);font-variant-numeric:tabular-nums}
+    .timer.urgent{color:var(--red)}
+    .alive-count{font:750 24px/1.1 system-ui,sans-serif;color:var(--green);text-align:right}
+    .event-list{max-height:155px;overflow:auto;display:grid;gap:5px;margin-top:9px}
+    .event{padding:6px 8px;background:#1f1b18;border:1px solid #55432e;border-radius:6px;font-size:11px;overflow-wrap:anywhere;color:#f0d7b4}
+    .event.danger{background:#361e27;border-color:#75363c;color:#ffc1ba}
+    .event.night{background:#24203d;border-color:#534780;color:#d3c8ff}
+    .chat{flex:1;display:flex;flex-direction:column;min-height:150px;padding:0;overflow:hidden}
+    .chat-head{padding:12px 14px;border-bottom:1px solid var(--line)}
+    .messages{flex:1;overflow:auto;min-height:0;padding:10px;display:flex;flex-direction:column;gap:6px}
+    .message{border:1px solid #303c4d;background:#0c1322;padding:8px;border-radius:7px;font-size:12px;overflow-wrap:anywhere}
+    .message strong{color:#9bc5eb}
+    .message.system{border-color:#65502f;background:#251f18}
+    .message.system strong{color:var(--gold)}
+    .message.danger{border-color:#8f4245;background:#391d28}
+    .chat-input{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}
+    .chat-input input{flex:1;font-size:12px;padding:8px}
+    .chat-input button{min-width:35px;padding:6px 10px}
+    .notice{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:5;width:min(560px,calc(100% - 30px));border:1px solid var(--gold);border-radius:12px;background:#201c19f7;padding:15px 20px;box-shadow:0 12px 40px #0009;text-align:center;pointer-events:none}
+    .notice strong{display:block;font:700 19px/1.2 Georgia,serif;color:#f7d29b;margin-bottom:5px}
+    .notice.danger{border-color:#e77b76;background:#391e27f7}
+    .notice.night{border-color:#8e79d7;background:#25203df7}
+    .notice p{font-size:12px}
+    .overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#080b14dc;padding:16px;overflow:auto}
+    .overlay .panel{width:min(100%,480px);max-height:90svh;overflow:auto;padding:22px;text-align:center}
+    .result-list{max-height:270px;overflow:auto;display:grid;gap:3px;text-align:left}
+    .result-list div{border-bottom:1px solid #30323a;padding:5px 0;font-size:11px}
+    .result-list .dead-name{color:#df8b88;text-decoration:line-through}
+    .result-list .live-name{color:var(--green)}
+    .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#1b2435;border:1px solid #687c99;border-radius:8px;color:#f5f6fa;padding:9px 15px;z-index:12;max-width:calc(100% - 30px);box-shadow:0 5px 30px #0008;font-size:12px}
+    /* 06. Mobiel en toegankelijkheid */
+    @media(max-width:1250px){
+      .game-layout{grid-template-columns:190px minmax(0,1fr) 245px}
+      .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .player-card{min-height:105px;max-height:145px}
+      .board{justify-content:flex-start}
+      .card-label strong{font-size:10px}
+      .topbar{padding-inline:12px}
+    }
+    @media(max-width:900px){
+      .game-layout{height:auto;grid-template-columns:180px minmax(0,1fr)}
+      .rightbar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+      .chat{grid-column:1/-1;min-height:260px;max-height:330px}
+      .leftbar{overflow:visible}
+      .role-panel{flex:none}
+      .card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .board{overflow:visible}
+      .player-card{min-height:120px}
+      .topbar .brand small{display:none}
+      .topbar .home span{display:none}
+    }
+    @media(max-width:600px){
+      .topbar{grid-template-columns:1fr auto;gap:8px;padding:10px 12px}
+      .topbar .brand{grid-column:1/-1;grid-row:1;text-align:left}
+      .topbar .left{grid-column:1;grid-row:2}
+      .topbar .right{grid-column:2;grid-row:2}
+      .topbar .brand h1{font-size:21px}
+      .topbar .right .btn{font-size:10px;padding:5px 7px}
+      .game-layout{display:flex;flex-direction:column;padding:8px;gap:8px}
+      .leftbar{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+      .presenter{display:flex;flex-direction:column;justify-content:center}
+      .presenter .portrait{width:48px;height:48px}
+      .role-panel{gap:7px;padding:10px}
+      .role-panel .portrait{width:50px;height:50px}
+      .role-panel h2{font-size:15px}
+      .role-info{font-size:11px;padding:8px}
+      .panel{padding:10px}
+      .board{gap:8px}
+      .card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+      .player-card{min-height:105px;max-height:140px}
+      .avatar svg{max-height:54px}
+      .card-badges{font-size:8px;inset:3px 3px auto}
+      .card-label{padding:4px 2px}
+      .card-label strong{font-size:10px}
+      .card-label small{font-size:8px}
+      .card-action{font-size:9px;min-height:21px}
+      .rightbar{gap:8px}
+      .event-list{max-height:130px}
+      .chat{padding:0}
+      .lobby{padding:18px}
+      .lobby h2{font-size:25px}
+      .notice{top:105px}
+      .fire-area{padding:2px 0}
+      .fire-area svg{height:60px}
+    }
+    /* 07. Spelruimte en een zichtbare mobiele timer */
+    body.in-game{height:100svh;display:flex;flex-direction:column;overflow:hidden}
+    .in-game .topbar{flex-shrink:0}
+    .game-layout{flex:1;height:auto;min-height:0;width:100%}
+    .board{display:grid;grid-template-rows:auto auto minmax(100px,1fr) auto;align-content:stretch}
+    .fire-area{align-self:center}
+    #header-timer{display:none;font-variant-numeric:tabular-nums}
+    #header-timer.urgent{color:var(--red);border-color:#a04c49}
+    @media(max-width:1250px){
+      .board{grid-template-rows:auto auto auto auto;align-content:start}
+    }
+    @media(max-width:900px){
+      body.in-game{height:auto;display:block;overflow:visible}
+      .topbar{position:sticky;top:0}
+      .game-layout{height:auto}
+      .rightbar #timer{font-size:25px}
+      #header-timer{display:inline-flex}
+    }
+    @media(max-width:600px){
+      .topbar .right{gap:5px}
+      .topbar .pill{padding:3px 6px;font-size:10px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <div id="landscape" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="row left"><a class="home" href="index.html" title="Naar startpagina">&#8592; <span>Startpagina</span></a><button class="btn quiet icon-btn" id="sound" type="button" aria-label="Geluid uitschakelen" title="Geluid uitschakelen">🔊</button><button class="pill" id="room-pill" type="button" data-action="copy" hidden></button></div>
+    <div class="brand"><h1>THE DUTCH BETRAYAL</h1><small>Geïnspireerd op Weerwolven van Wakkerdam</small></div>
+    <div class="row right"><span class="pill" id="phase-pill">Wakkerdam</span><span class="pill" id="header-timer" hidden>00:45</span><button class="btn danger" id="emergency" type="button" data-action="emergency" hidden>🚨 Noodvergadering</button></div>
+  </header>
+  <main id="lobby-view" class="lobby-wrap">
+    <section class="lobby" aria-labelledby="lobby-title">
+      <div class="eyebrow">Welkom in Wakkerdam</div><h2 id="lobby-title">Begin je verhaal</h2><p class="intro">Kies je spelmodus en betreed het dorp.</p>
+      <div id="setup" class="stack">
+        <div class="field"><label for="name">1. Spelersnaam</label><input id="name" maxlength="18" autocomplete="nickname" placeholder="Typ je naam" required></div>
+        <div class="field"><label>2. Met wie speel je?</label><div class="choices"><button class="btn mode active" id="mode-ai" type="button" data-action="mode-ai" aria-pressed="true"><span class="symbol">🤖</span><strong>Met AI spelen</strong><small>Direct tegen bots</small></button><button class="btn mode" id="mode-friends" type="button" data-action="mode-friends" aria-pressed="false"><span class="symbol">👥</span><strong>Met vrienden</strong><small>Speel via een kamercode</small></button></div></div>
+        <form id="ai-form" class="stack"><div class="field"><label for="role-select">3. Kies je rol</label><select id="role-select"></select></div><button class="btn primary full" type="submit">Start dag 1</button></form>
+        <div id="friend-form" class="stack" hidden><div class="choices"><button class="btn active" id="create-tab" type="button" data-action="create-tab">Nieuwe kamer</button><button class="btn quiet" id="join-tab" type="button" data-action="join-tab">Deelnemen</button></div><div id="firebase-note" class="hint" hidden></div><form id="create-form" class="stack"><div class="field"><label for="host-role">3. Kies je rol</label><select id="host-role"></select></div><button class="btn primary full" type="submit">Kamer aanmaken</button></form><form id="join-form" class="stack" hidden><div class="field"><label for="join-code">Kamercode</label><input id="join-code" maxlength="6" autocomplete="off" placeholder="WAK842" required></div><button class="btn primary full" type="submit">Deelnemen met code</button></form></div>
+        <div id="lobby-error" class="error" role="alert" hidden></div>
+      </div>
+      <div id="waiting" class="stack" hidden>
+        <div class="eyebrow">Deel de kamercode</div><div class="spread"><span id="waiting-code" class="room-code"></span><button class="btn" type="button" data-action="copy">Kopieer</button></div><div class="spread"><strong id="roster-count">Spelers</strong><small id="connection-state">Verbinden</small></div><div id="roster" class="roster"></div>
+        <div id="host-controls" class="stack" hidden><label class="checkline"><input type="checkbox" id="fill-ai" checked> Vul lege plekken aan met AI-spelers.</label><button class="btn primary full" type="button" data-action="start-room">Start spel met vrienden</button></div><p id="waiting-note" class="hint" hidden>Wachten tot de host het spel start. De host blijft verbonden voor de timer.</p><div id="waiting-error" class="error" role="alert" hidden></div><button class="btn quiet full" type="button" data-action="leave">Terug naar modus kiezen</button>
+      </div>
+    </section>
+  </main>
+  <main id="game-view" class="game-layout" hidden>
+    <aside class="leftbar" aria-label="Jouw rol en spelbegeleiding">
+      <section class="panel presenter"><span class="eyebrow">Presentator</span><div class="portrait" id="presenter"></div><strong>Martijn Geritsen</strong><span id="presenter-phase" class="pill">Dag 1</span><button id="next-phase" class="btn full" type="button" data-action="next" style="margin-top:9px;font-size:11px">Stemming afronden</button></section>
+      <section class="panel role-panel" id="my-role"></section>
+    </aside>
+    <section class="panel board" aria-label="Spelerskaarten"><div class="board-heading" id="board-heading">Klik op een kaart om deze om te draaien.</div><div id="cards-top" class="card-grid"></div><div class="fire-area" aria-hidden="true"><svg viewBox="0 0 110 86"><ellipse cx="55" cy="75" rx="38" ry="9" fill="#592e1d"/><path d="M20 74 87 58M24 58 86 74" stroke="#76502b" stroke-width="11" stroke-linecap="round"/><path class="fire-flame" d="M55 69C24 63 26 45 42 23Q39 43 50 42Q64 25 58 7C91 37 86 64 55 69Z" fill="#f07831"/><path class="fire-flame" d="M55 65Q37 58 47 43L53 49 64 32Q79 58 55 65Z" fill="#ffcb76"/><path d="M53 62Q48 53 57 47Q64 58 53 62Z" fill="#fff4d8"/></svg><span id="campfire-label">DORPSKAMPVUUR</span></div><div id="cards-bottom" class="card-grid"></div></section>
+    <aside class="rightbar" aria-label="Spelstatus en chat">
+      <section class="panel status-grid"><div><div class="eyebrow">Tijd over</div><div id="timer" class="timer">00:45</div></div><div><div class="eyebrow">Levend</div><div id="alive" class="alive-count">14</div></div></section>
+      <section class="panel"><div class="spread"><h3>Gebeurtenissen</h3><span class="eyebrow">Live</span></div><div id="events" class="event-list" aria-live="polite"></div></section>
+      <section class="panel chat"><div class="chat-head spread"><h3>Chat</h3><small id="chat-channel">Wakkerdam</small></div><div id="messages" class="messages" role="log" aria-label="Chatberichten"></div><form id="chat-form" class="chat-input"><input id="chat-text" maxlength="300" autocomplete="off" placeholder="Typ een bericht" aria-label="Chatbericht"><button class="btn primary" type="submit" aria-label="Verstuur bericht">&#8594;</button></form></section>
+    </aside>
+  </main>
+  <div id="notice" class="notice" role="status" hidden><strong id="notice-title"></strong><p id="notice-text"></p></div>
+  <div id="result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden><section class="panel stack"><div class="eyebrow">Het spel is afgelopen</div><h2 id="result-title"></h2><p class="muted">Alle geheime rollen van Wakkerdam zijn onthuld.</p><div id="result-list" class="result-list"></div><button class="btn primary full" data-action="restart" type="button">Nieuw potje spelen</button><a class="btn quiet full" href="index.html">Naar startpagina</a></section></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="error">Schakel JavaScript in om het spel te spelen.</p></noscript>
+  <script>
+  'use strict';
+  // 01. Instellingen. Solo werkt zonder internet. Voor vriendenmodus is Firebase nodig.
+  // Vul hier uitsluitend de openbare Firebase-webconfiguratie in, geen serviceaccounts of geheime sleutels.
+  // Activeer anonieme authenticatie en beperk Firestore-toegang met passende beveiligingsregels.
+  // De vriendenmodus is een prototype voor vertrouwde spelers, geen anti-cheat systeem.
+  const FIREBASE_CONFIG = null; // Bijvoorbeeld het firebaseConfig-object uit de Firebase-console.
+  const FIREBASE_APP_ID = 'dutch-betrail-default';
+  const FIREBASE_VERSION = '10.12.5';
+  const ROOM_VERSION = 2;
+  const DAY_MS = 45000, NIGHT_MS = 30000, EMERGENCY_MS = 30000, HUNTER_MS = 15000;
+  const MAX_CHAT = 100, MAX_EVENTS = 8;
+
+  // 02. Karakters. Elke regel bevat één origineel karakter met SVG-portret.
+  const PLAYERS = [
+  {"id":"1","name":"Daan","title":"Willempie","role":"Burgemeester","icon":"👑","badge":"👑","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#fde047\" opacity=\"0.15\" /><path d=\"M30 85 C30 65 35 55 50 55 C65 55 70 65 70 85 Z\" fill=\"#1e293b\" /><path d=\"M40 60 L60 60 L58 85 L42 85 Z\" fill=\"#e2e8f0\" /><path d=\"M46 60 L50 78 L54 60 Z\" fill=\"#991b1b\" /><path d=\"M32 62 L68 78 L65 82 L29 66 Z\" fill=\"#d97706\" /><circle cx=\"50\" cy=\"42\" r=\"20\" fill=\"#fca5a5\" opacity=\"0.9\" /><path d=\"M30 38 Q50 20 70 38 Q65 25 50 25 Q35 25 30 38 Z\" fill=\"#475569\" /><circle cx=\"43\" cy=\"40\" r=\"2.5\" fill=\"#0f172a\" /><circle cx=\"57\" cy=\"40\" r=\"2.5\" fill=\"#0f172a\" /><path d=\"M43 49 Q50 55 57 49\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2\" stroke-linecap=\"round\" /><path d=\"M38 23 L42 29 L50 21 L58 29 L62 23 L60 31 L40 31 Z\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"1\" /></svg>"},
+  {"id":"2","name":"Sophie","title":"Annie Frankie","role":"Spiekende meisje","icon":"👁️","badge":"👁️","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#38bdf8\" opacity=\"0.15\" /><path d=\"M30 85 C30 65 38 60 50 60 C62 60 70 65 70 85 Z\" fill=\"#be123c\" /><circle cx=\"50\" cy=\"44\" r=\"18\" fill=\"#fca5a5\" /><path d=\"M26 40 Q18 50 22 60\" fill=\"none\" stroke=\"#451a03\" stroke-width=\"6\" stroke-linecap=\"round\" /><path d=\"M74 40 Q82 50 78 60\" fill=\"none\" stroke=\"#451a03\" stroke-width=\"6\" stroke-linecap=\"round\" /><path d=\"M32 40 Q50 25 68 40 Q50 32 32 40 Z\" fill=\"#451a03\" /><ellipse cx=\"43\" cy=\"42\" rx=\"4\" ry=\"5\" fill=\"#ffffff\" /><ellipse cx=\"57\" cy=\"42\" rx=\"4\" ry=\"5\" fill=\"#ffffff\" /><circle cx=\"44\" cy=\"42\" r=\"2.5\" fill=\"#0284c7\" /><circle cx=\"58\" cy=\"42\" r=\"2.5\" fill=\"#0284c7\" /><path d=\"M45 52 Q50 56 55 52\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.5\" /></svg>"},
+  {"id":"3","name":"Lotte","title":"Nicolle Instructie","role":"De heks","icon":"🧪","badge":"🧙‍♀️","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#a855f7\" opacity=\"0.15\" /><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#3b0764\" /><path d=\"M28 42 C20 60 32 70 32 70 M72 42 C80 60 68 70 68 70\" fill=\"none\" stroke=\"#1e1b4b\" stroke-width=\"7\" /><circle cx=\"50\" cy=\"45\" r=\"16\" fill=\"#fca5a5\" /><circle cx=\"44\" cy=\"44\" r=\"2\" fill=\"#3b0764\" /><circle cx=\"56\" cy=\"44\" r=\"2\" fill=\"#3b0764\" /><path d=\"M46 52 Q50 48 54 52\" fill=\"none\" stroke=\"#701a75\" stroke-width=\"2\" /><path d=\"M22 36 L78 36 L62 32 L54 10 L46 10 L38 32 Z\" fill=\"#2e1065\" /><path d=\"M34 33 L66 33\" stroke=\"#9333ea\" stroke-width=\"3\" /><path d=\"M68 65 L76 65 L78 78 L66 78 Z\" fill=\"#16a34a\" opacity=\"0.9\" /></svg>"},
+  {"id":"4","name":"Emma","title":"Elsa de Tall","role":"Cupido","icon":"💘","badge":"❤️","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M15 35 Q10 15 35 30 Q15 45 32 60\" fill=\"#e2e8f0\" opacity=\"0.8\" /><path d=\"M85 35 Q90 15 65 30 Q85 45 68 60\" fill=\"#e2e8f0\" opacity=\"0.8\" /><path d=\"M30 85 C30 65 38 60 50 60 C62 60 70 65 70 85 Z\" fill=\"#9f1239\" /><circle cx=\"50\" cy=\"42\" r=\"17\" fill=\"#fca5a5\" /><path d=\"M32 38 Q50 18 68 38 C65 20 35 20 32 38 Z\" fill=\"#ca8a04\" /><ellipse cx=\"50\" cy=\"22\" rx=\"16\" ry=\"5\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"3\" /><circle cx=\"44\" cy=\"41\" r=\"2\" fill=\"#881337\" /><circle cx=\"56\" cy=\"41\" r=\"2\" fill=\"#881337\" /><path d=\"M45 49 Q50 54 55 49\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"2\" /><path d=\"M66 50 Q75 60 66 75\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.5\" /></svg>"},
+  {"id":"5","name":"Bram","title":"De zwarte tulp","role":"Weerwolven","icon":"🐺","badge":"🐺","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#dc2626\" opacity=\"0.3\" /><path d=\"M25 85 L35 55 L50 62 L65 55 L75 85 Z\" fill=\"#0f172a\" /><path d=\"M28 25 L40 40 L26 42 Z\" fill=\"#334155\" /><path d=\"M72 25 L60 40 L74 42 Z\" fill=\"#334155\" /><path d=\"M34 38 L50 30 L66 38 L58 60 L42 60 Z\" fill=\"#1e293b\" /><path d=\"M42 50 L50 46 L58 50 L50 64 Z\" fill=\"#020617\" /><ellipse cx=\"43\" cy=\"44\" rx=\"4\" ry=\"3\" fill=\"#ef4444\" /><ellipse cx=\"57\" cy=\"44\" rx=\"4\" ry=\"3\" fill=\"#ef4444\" /><circle cx=\"43\" cy=\"44\" r=\"1.5\" fill=\"#fef08a\" /><circle cx=\"57\" cy=\"44\" r=\"1.5\" fill=\"#fef08a\" /><polygon points=\"45,58 47,65 48,58\" fill=\"#ffffff\" /><polygon points=\"52,58 53,65 55,58\" fill=\"#ffffff\" /><path d=\"M70 65 Q75 75 72 85\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3\" /><path d=\"M68 62 C65 55 75 50 75 62 C75 55 82 60 75 67 Z\" fill=\"#020617\" stroke=\"#b91c1c\" stroke-width=\"1.5\" /></svg>"},
+  {"id":"6","name":"Sem","title":"De belastingdienst","role":"Dief","icon":"💰","badge":"💰","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 58 50 58 C65 58 70 65 70 85 Z\" fill=\"#090d16\" /><circle cx=\"50\" cy=\"44\" r=\"17\" fill=\"#fca5a5\" /><path d=\"M33 40 Q50 36 67 40 L67 48 Q50 44 33 48 Z\" fill=\"#000000\" /><circle cx=\"42\" cy=\"43\" r=\"2.5\" fill=\"#ffffff\" /><circle cx=\"58\" cy=\"43\" r=\"2.5\" fill=\"#ffffff\" /><path d=\"M40 50 Q50 46 60 50 Q50 54 40 50 Z\" fill=\"#1e293b\" /><path d=\"M68 65 Q78 62 82 72 Q86 85 70 85 Q64 80 68 65 Z\" fill=\"#b45309\" /><text x=\"71\" y=\"78\" font-size=\"10\" font-weight=\"bold\" fill=\"#fef08a\">€</text></svg>"},
+  {"id":"7","name":"Julia","title":"Dun","role":"Ziener","icon":"🔮","badge":"👁️","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#6366f1\" opacity=\"0.15\" /><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#1e1b4b\" /><circle cx=\"50\" cy=\"45\" r=\"17\" fill=\"#fca5a5\" /><circle cx=\"43\" cy=\"44\" r=\"5\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" /><circle cx=\"57\" cy=\"44\" r=\"5\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" /><path d=\"M32 40 Q50 24 68 40 Z\" fill=\"#94a3b8\" /><circle cx=\"50\" cy=\"74\" r=\"14\" fill=\"#a5f3fc\" opacity=\"0.75\" stroke=\"#0284c7\" stroke-width=\"2\" /></svg>"},
+  {"id":"8","name":"Lucas","title":"Virgil van Dam","role":"Jager","icon":"🎯","badge":"🎯","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#14532d\" /><circle cx=\"50\" cy=\"45\" r=\"16\" fill=\"#fca5a5\" /><path d=\"M36 50 Q50 44 64 50 Q58 58 50 53 Q42 58 36 50 Z\" fill=\"#451a03\" /><path d=\"M24 38 Q50 32 76 38 L68 22 Q50 20 32 22 Z\" fill=\"#064e3b\" /><line x1=\"22\" y1=\"80\" x2=\"40\" y2=\"40\" stroke=\"#451a03\" stroke-width=\"5\" stroke-linecap=\"round\" /></svg>"},
+  {"id":"9","name":"Milan","title":"Max Verlopen","role":"Beschermengel","icon":"🛡️","badge":"🛡️","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M10 40 Q20 10 40 30 Q10 60 30 75\" fill=\"#bae6fd\" opacity=\"0.7\" /><path d=\"M90 40 Q80 10 60 30 Q90 60 70 75\" fill=\"#bae6fd\" opacity=\"0.7\" /><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#0369a1\" /><circle cx=\"50\" cy=\"42\" r=\"17\" fill=\"#fca5a5\" /><path d=\"M33 38 Q50 20 67 38 Z\" fill=\"#451a03\" /><path d=\"M56 60 L74 60 L74 74 Q74 84 65 88 Q56 84 56 74 Z\" fill=\"#d97706\" stroke=\"#ffffff\" stroke-width=\"1.5\" /></svg>"},
+  {"id":"10","name":"Noah","title":"André Real","role":"Fluitspeler","icon":"🪈","badge":"🎵","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#047857\" /><circle cx=\"50\" cy=\"44\" r=\"16\" fill=\"#fca5a5\" /><path d=\"M32 40 Q50 22 68 40 Z\" fill=\"#78350f\" /><line x1=\"30\" y1=\"58\" x2=\"72\" y2=\"48\" stroke=\"#d97706\" stroke-width=\"4\" stroke-linecap=\"round\" /></svg>"},
+  {"id":"11","name":"Jesse","title":"Joost Groot","role":"Dorpsgek","icon":"🤪","badge":"🎭","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#c2410c\" /><circle cx=\"50\" cy=\"46\" r=\"17\" fill=\"#fca5a5\" /><path d=\"M25 38 Q18 20 30 18 Q36 28 42 36 Z\" fill=\"#b91c1c\" /><path d=\"M75 38 Q82 20 70 18 Q64 28 58 36 Z\" fill=\"#15803d\" /></svg>"},
+  {"id":"12","name":"Tess","title":"Judith van Leer","role":"Vos","icon":"🦊","badge":"🦊","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#9a3412\" /><circle cx=\"50\" cy=\"45\" r=\"16\" fill=\"#fca5a5\" /><path d=\"M30 38 L50 48 L70 38 L62 56 L50 62 L38 56 Z\" fill=\"#c2410c\" /><path d=\"M35 40 L50 47 L65 40 L58 52 L50 56 L42 52 Z\" fill=\"#f8fafc\" /></svg>"},
+  {"id":"13","name":"Thijs","title":"Mart Ruiter","role":"Rechter","icon":"⚖️","badge":"⚖️","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#020617\" /><path d=\"M42 60 L50 72 L58 60 Z\" fill=\"#ffffff\" /><circle cx=\"50\" cy=\"45\" r=\"16\" fill=\"#fca5a5\" /><path d=\"M30 38 Q50 22 70 38 Z\" fill=\"#e2e8f0\" /></svg>"},
+  {"id":"14","name":"Finn","title":"Hamburger","role":"Burger","icon":"🍔","badge":"🍔","svg":"<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M30 85 C30 65 35 60 50 60 C65 60 70 65 70 85 Z\" fill=\"#0284c7\" /><circle cx=\"50\" cy=\"50\" r=\"16\" fill=\"#fca5a5\" /><path d=\"M30 36 Q50 20 70 36 Z\" fill=\"#b45309\" /><rect x=\"32\" y=\"36\" width=\"36\" height=\"4\" fill=\"#15803d\" /><rect x=\"30\" y=\"40\" width=\"40\" height=\"5\" fill=\"#451a03\" /></svg>"}
+]  ;
+  const PLAYER_BY_ID = Object.fromEntries(PLAYERS.map(p => [p.id, p]));
+  // Dief, Fluitspeler, Vos en Rechter hadden in de bron nog geen eigen spelactie.
+  const ROLE_HINTS = {
+    'Weerwolven': ['Kies tijdens de nacht een slachtoffer.', 'Stem overdag zonder jezelf te verraden.'],
+    'Ziener': ['Bekijk iedere nacht één geheime rol.', 'Wacht op de nacht om een rol te bekijken.'],
+    'De heks': ['Gebruik je levensdrankje of gifdrankje. Elk drankje is eenmalig.', 'Wacht op de nacht om je drankjes te gebruiken.'],
+    'Beschermengel': ['Bescherm deze nacht één speler, eventueel jezelf.', 'Wacht op de nacht om iemand te beschermen.'],
+    'Cupido': ['Koppel twee geliefden. Sterft de een, dan sterft ook de ander.', 'Koppel twee geliefden. Sterft de een, dan sterft ook de ander.'],
+    'Jager': ['Bij je dood mag je nog één speler meenemen.', 'Bij je dood mag je nog één speler meenemen.'],
+    'Burgemeester': ['Jouw stem telt dubbel.', 'Jouw stem telt dubbel.'],
+    'Spiekende meisje': ['Je ontdekt tijdens de nacht wie een weerwolf is.', 'Wacht op de nacht om de weerwolf te bespieden.'],
+    'Dorpsgek': ['Probeer overdag weggestemd te worden om zelf te winnen.', 'Probeer overdag weggestemd te worden om zelf te winnen.']
+  };
+  const WIN_TEXT = {BURGERS:'De burgers hebben gewonnen!',WEERWOLVEN:'De weerwolven hebben gewonnen!',DORPSGEK:'De dorpsgek heeft gewonnen!'};
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const pick = array => array[Math.floor(Math.random() * array.length)] ?? null;
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+  const stamp = () => Date.now();
+  const randomId = () => crypto.randomUUID?.() || `${stamp()}-${Math.random().toString(36).slice(2)}`;
+  const roleOf = id => PLAYER_BY_ID[id]?.role;
+  const nameOf = (g,id) => g.names[id] || PLAYER_BY_ID[id]?.name || 'Onbekend';
+  const describe = (g,id) => `${nameOf(g,id)} (${PLAYER_BY_ID[id]?.title}, ${roleOf(id)})`;
+  const alive = g => g.active.filter(id => !g.dead.includes(id));
+  const isAlive = (g,id) => g.active.includes(id) && !g.dead.includes(id);
+  const voteWeight = id => roleOf(id) === 'Burgemeester' ? 2 : 1;
+  const phaseLabel = g => `${g.phase === 'NACHT' ? 'Nacht' : 'Dag'} ${g.day}`;
+  const show = (id,visible) => { $(id).hidden = !visible; };
+  function errorText(id,message='') { $(id).textContent=message; show(id,Boolean(message)); }
+
+  // 03. Spelmodel. Deze functies kennen geen HTML of Firebase.
+  function event(g, icon, text, type='info') {
+    g.events.unshift({id:randomId(),icon,text,type});
+    g.events=g.events.slice(0,MAX_EVENTS);
+  }
+  function message(g,sender,text,type='normal') {
+    g.messages.push({id:randomId(),sender,text,type});
+    g.messages=g.messages.slice(-MAX_CHAT);
+  }
+  function announce(g,title,text,type='info') { g.announcement={id:randomId(),title,text,type}; }
+  function privateEvent(g,id,icon,text) {
+    const list=g.privateEvents[id] || [];
+    g.privateEvents[id]=[{id:randomId(),icon,text,type:'night'},...list].slice(0,MAX_EVENTS);
+  }
+  function newGame(participants, fillAI, now=stamp()) {
+    const humans=participants.map(p=>p.slotId);
+    const active=fillAI ? PLAYERS.map(p=>p.id) : [...humans];
+    const g={phase:'DAG',day:1,deadline:now+DAY_MS,round:1,winner:null,
+      names:Object.fromEntries(participants.map(p=>[p.slotId,p.name])),humans,active,dead:[],ballots:{},
+      wolfTarget:null,protected:null,witchAction:null,witchSaveUsed:false,witchPoisonUsed:false,
+      acted:{},revealed:{},lovers:[],hunterPending:null,resumeMs:0,privateEvents:{},events:[],messages:[],announcement:null};
+    event(g,'🌅','Dag 1 is begonnen in Wakkerdam.');
+    message(g,'Systeem','Dag 1. Bespreek wie verdacht is en breng je stem uit.','system');
+    message(g,'Martijn Geritsen','Welkom in Wakkerdam! Overdag stemmen jullie. Tijdens de nacht voeren bijzondere rollen hun acties uit.','system');
+    announce(g,'DAG 1 IS BEGONNEN','Bespreek wie de weerwolf is en breng je stem uit.');
+    return g;
+  }
+  function tally(g,ballots=g.ballots) {
+    const votes={};
+    for (const [voter,target] of Object.entries(ballots)) {
+      if (isAlive(g,voter) && isAlive(g,target) && voter!==target) votes[target]=(votes[target]||0)+voteWeight(voter);
+    }
+    return votes;
+  }
+  function finish(g,team,reason) {
+    g.phase='GAMEOVER'; g.winner=team; g.deadline=0;
+    announce(g,WIN_TEXT[team],reason,team==='WEERWOLVEN'?'danger':'info');
+    event(g,team==='WEERWOLVEN'?'🐺':'🏆',reason,team==='WEERWOLVEN'?'danger':'info');
+  }
+  function checkWin(g) {
+    if(g.hunterPending || g.phase==='GAMEOVER') return false;
+    const living=alive(g), wolves=living.filter(id=>roleOf(id)==='Weerwolven');
+    if(!wolves.length){finish(g,'BURGERS','Alle weerwolven zijn uitgeschakeld. Wakkerdam is veilig.');return true;}
+    if(wolves.length>=living.length-wolves.length){finish(g,'WEERWOLVEN','De weerwolven nemen Wakkerdam over.');return true;}
+    return false;
+  }
+  function eliminate(g,id,reason) {
+    if(!isAlive(g,id)) return;
+    g.dead.push(id);
+    event(g,reason==='geliefde'?'💔':reason==='jager'?'🎯':'💀',`${describe(g,id)} is uitgeschakeld (${reason}).`,'danger');
+    if(g.lovers.includes(id)) {
+      const other=g.lovers.find(x=>x!==id);
+      if(other) eliminate(g,other,'geliefde');
+    }
+    if(roleOf(id)==='Jager') {
+      if(g.humans.includes(id) && alive(g).length) g.hunterPending=id;
+      else {const target=pick(alive(g));if(target)eliminate(g,target,'jager');}
+    }
+  }
+  function setPhase(g,phase,now) {
+    g.phase=phase; g.round++; g.ballots={};
+    const length=phase==='NACHT'?NIGHT_MS:DAY_MS;
+    g.resumeMs=g.hunterPending?length:0;
+    g.deadline=now+(g.hunterPending?HUNTER_MS:length);
+  }
+  function startNight(g,now) {
+    setPhase(g,'NACHT',now);
+    g.acted={};g.protected=null;g.witchAction=null;
+    g.wolfTarget=alive(g).some(id=>roleOf(id)==='Weerwolven')?pick(alive(g).filter(id=>roleOf(id)!=='Weerwolven')):null;
+    const guard=alive(g).find(id=>roleOf(id)==='Beschermengel' && !g.humans.includes(id));
+    if(guard)g.protected=pick(alive(g));
+    const spy=alive(g).find(id=>roleOf(id)==='Spiekende meisje' && g.humans.includes(id));
+    const wolf=alive(g).find(id=>roleOf(id)==='Weerwolven');
+    if(spy && wolf){reveal(g,spy,wolf);privateEvent(g,spy,'👁️',`Je zag dat ${nameOf(g,wolf)} de weerwolf is.`);}
+  }
+  function resolveDay(g,now) {
+    const ballots={...g.ballots};
+    for(const bot of alive(g).filter(id=>!g.humans.includes(id))) {
+      const targets=alive(g).filter(id=>id!==bot && !(roleOf(bot)==='Weerwolven' && roleOf(id)==='Weerwolven'));
+      const target=pick(targets);if(target)ballots[bot]=target;
+    }
+    const ranked=Object.entries(tally(g,ballots)).sort((a,b)=>b[1]-a[1]);
+    if(ranked.length){
+      const [id,count]=ranked[0];
+      if(roleOf(id)==='Dorpsgek'){
+        eliminate(g,id,'stemming');finish(g,'DORPSGEK',`${nameOf(g,id)} wilde weggestemd worden en wint het spel.`);return;
+      }
+      eliminate(g,id,'stemming');
+      const text=`${describe(g,id)} is verbannen met ${count} ${count===1?'stem':'stemmen'}.`;
+      message(g,'Martijn Geritsen',text,'system');announce(g,'HET DORP HEEFT GESTEMD',text,'danger');
+    }else{
+      event(g,'⚖️','Niemand is weggestemd.');announce(g,'DE NACHT VALT','Niemand is weggestemd.','night');
+    }
+    if(!checkWin(g))startNight(g,now);
+  }
+  function resolveNight(g,now) {
+    const report=[];
+    const victim=g.wolfTarget;
+    if(victim && isAlive(g,victim)){
+      if(g.protected===victim)report.push(`De Beschermengel heeft ${nameOf(g,victim)} gered.`);
+      else if(g.witchAction?.type==='SAVE' && g.witchAction.target===victim)report.push(`De Heks heeft ${nameOf(g,victim)} gered.`);
+      else{eliminate(g,victim,'weerwolven');report.push(`De weerwolven hebben ${describe(g,victim)} verslonden.`);}
+    }
+    if(g.witchAction?.type==='POISON' && isAlive(g,g.witchAction.target)){
+      const target=g.witchAction.target;eliminate(g,target,'gifdrank');report.push(`De Heks heeft ${describe(g,target)} vergiftigd.`);
+    }
+    g.wolfTarget=null;g.protected=null;g.witchAction=null;g.day++;
+    if(!checkWin(g)){
+      setPhase(g,'DAG',now);
+      const text=report.join(' ') || 'Het was een rustige nacht in Wakkerdam.';
+      event(g,'🌅',text);message(g,`Dag ${g.day} verslag`,text,'system');announce(g,`DAG ${g.day}: OCHTENDNIEUWS`,text);
+    }
+  }
+  function hunterShoot(g,target,now) {
+    if(!g.hunterPending || !isAlive(g,target))return false;
+    const hunter=g.hunterPending;g.hunterPending=null;
+    eliminate(g,target,'jager');
+    announce(g,'DE JAGER SCHIET',`${nameOf(g,hunter)} neemt ${describe(g,target)} mee.`, 'danger');
+    if(!checkWin(g)){g.deadline=now+(g.resumeMs || (g.phase==='NACHT'?NIGHT_MS:DAY_MS));g.resumeMs=0;}
+    return true;
+  }
+  function advance(g,now) {
+    if(g.phase==='GAMEOVER')return false;
+    if(g.hunterPending){const target=pick(alive(g));if(target)hunterShoot(g,target,now);else{g.hunterPending=null;checkWin(g);}return true;}
+    if(g.phase==='DAG')resolveDay(g,now);else resolveNight(g,now);
+    return true;
+  }
+  function reveal(g,viewer,target) {
+    const list=g.revealed[viewer] || [];
+    if(!list.includes(target))g.revealed[viewer]=[...list,target];
+  }
+  function canPower(g,actor,target) {
+    if(g.phase==='GAMEOVER' || !isAlive(g,target))return false;
+    if(g.hunterPending)return g.hunterPending===actor;
+    if(!isAlive(g,actor))return false;
+    const role=roleOf(actor);
+    if(role==='Cupido')return g.lovers.length<2 && !g.lovers.includes(target);
+    if(g.phase!=='NACHT' || g.acted[actor])return false;
+    if(role==='Weerwolven')return roleOf(target)!=='Weerwolven';
+    if(role==='Ziener')return actor!==target;
+    if(role==='Beschermengel')return true;
+    return role==='De heks' && !g.witchPoisonUsed && actor!==target;
+  }
+  function power(g,actor,target,now) {
+    if(!canPower(g,actor,target))return false;
+    if(g.hunterPending===actor)return hunterShoot(g,target,now);
+    const role=roleOf(actor),name=nameOf(g,target);
+    if(role==='Cupido'){
+      g.lovers.push(target);
+      privateEvent(g,actor,'💘',`${name} is gekoppeld als geliefde (${g.lovers.length}/2).`);
+      return true;
+    }
+    g.acted[actor]=true;
+    if(role==='Weerwolven'){g.wolfTarget=target;privateEvent(g,actor,'🐺',`Je kiest ${name} als prooi.`);}
+    if(role==='Ziener'){reveal(g,actor,target);privateEvent(g,actor,'🔮',`Visioen: ${describe(g,target)}.`);}
+    if(role==='Beschermengel'){g.protected=target;privateEvent(g,actor,'🛡️',`Je beschermt ${name} tegen de weerwolven.`);}
+    if(role==='De heks'){g.witchAction={type:'POISON',target};g.witchPoisonUsed=true;privateEvent(g,actor,'🧪',`Je gebruikt je gifdrankje op ${name}.`);}
+    return true;
+  }
+  function canSave(g,actor) {
+    return g.phase==='NACHT' && !g.hunterPending && roleOf(actor)==='De heks' && isAlive(g,actor) && Boolean(g.wolfTarget) && !g.witchSaveUsed && !g.acted[actor];
+  }
+  function applyAction(g,actor,action,target,now) {
+    if(g.phase==='GAMEOVER')return false;
+    if(action==='chat'){
+      const text=String(target).trim().slice(0,300);if(!text)return false;
+      message(g,nameOf(g,actor),text);return true;
+    }
+    if(action==='power')return power(g,actor,target,now);
+    if(action==='save' && canSave(g,actor)){
+      g.witchAction={type:'SAVE',target:g.wolfTarget};g.witchSaveUsed=true;g.acted[actor]=true;
+      privateEvent(g,actor,'🧪',`Je redt ${nameOf(g,g.wolfTarget)} met je levensdrankje.`);return true;
+    }
+    if(action==='vote' && g.phase==='DAG' && !g.hunterPending && isAlive(g,actor) && isAlive(g,target) && actor!==target){
+      if(g.ballots[actor]===target)return false;
+      g.ballots[actor]=target;
+      const text=`${nameOf(g,actor)} stemt op ${nameOf(g,target)}${voteWeight(actor)===2?' (dubbele stem)':''}.`;
+      event(g,'🗳️',text);message(g,'Stemming',text,'system');return true;
+    }
+    if(action==='emergency' && !g.hunterPending && isAlive(g,actor)){
+      g.phase='DAG';g.round++;g.deadline=now+EMERGENCY_MS;g.wolfTarget=null;g.protected=null;g.witchAction=null;
+      const text=`${nameOf(g,actor)} roept een noodvergadering uit. Stem binnen 30 seconden.`;
+      event(g,'🚨',text,'danger');message(g,'Noodvergadering',text,'danger');announce(g,'NOODVERGADERING',text,'danger');return true;
+    }
+    return false;
+  }
+
+  // 04. Lokale sessie en online kamers. Alle online wijzigingen lopen via transacties.
+  const query=new URLSearchParams(location.search);
+  const session={mode:query.get('modus')==='vrienden'?'FRIENDS':'AI',tab:'CREATE',me:null,game:null,room:null,code:null,flipped:new Set(),sound:true,seenNotice:null,seenPrivate:null,busy:false};
+  let fb=null, firebasePromise=null, unsubscribe=null, noticeTimeout=null, toastTimeout=null, audioContext=null;
+  const roomPath=code=>['artifacts',FIREBASE_APP_ID,'public','data','rooms',code];
+  const roomRef=code=>fb.fs.doc(fb.db,...roomPath(code));
+  function usableConfig(){return Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);}
+  async function connectFirebase(){
+    if(fb)return fb;
+    if(!usableConfig())throw new Error('Vriendenmodus is nog niet ingesteld. Voeg de Firebase-webconfiguratie toe aan dit HTML-bestand.');
+    if(!firebasePromise){firebasePromise=(async()=>{
+      const base=`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+      const [apps,auths,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+      const app=apps.initializeApp(FIREBASE_CONFIG);
+      const auth=auths.getAuth(app);
+      const credential=await auths.signInAnonymously(auth);
+      fb={auth,uid:credential.user.uid,fs,db:fs.getFirestore(app)};return fb;
+    })().catch(err=>{firebasePromise=null;throw err;});}
+    return firebasePromise;
+  }
+  function makeCode(){
+    const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    return Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>chars[n%chars.length]).join('');
+  }
+  function playerChoice(value,available=PLAYERS){return available.find(p=>p.role===value) || pick(available);}
+  function getName(){const name=$('name').value.trim().slice(0,18);if(!name){$('name').focus();throw new Error('Vul eerst je spelersnaam in.');}return name;}
+  function roomError(err){console.error(err);return err?.message || 'Er ging iets mis met de verbinding.';}
+  async function exclusive(task,errorId){
+    if(session.busy)return;
+    session.busy=true;errorText(errorId);updateButtons();
+    try{await task();}catch(err){errorText(errorId,roomError(err));}
+    finally{session.busy=false;updateButtons();}
+  }
+  async function createRoom(){
+    await exclusive(async()=>{
+      const name=getName();await connectFirebase();
+      const slot=playerChoice($('host-role').value);let code=null;
+      for(let attempt=0;attempt<5;attempt++){
+        const candidate=makeCode();
+        const created=await fb.fs.runTransaction(fb.db,async tx=>{
+          const ref=roomRef(candidate),snap=await tx.get(ref);
+          if(snap.exists())return false;
+          tx.set(ref,{version:ROOM_VERSION,code:candidate,status:'LOBBY',hostUid:fb.uid,participants:[{uid:fb.uid,name,slotId:slot.id}],createdAt:stamp(),game:null});return true;
+        });
+        if(created){code=candidate;break;}
+      }
+      if(!code)throw new Error('Kon geen unieke kamercode maken. Probeer opnieuw.');
+      watchRoom(code);
+    },'lobby-error');
+  }
+  async function joinRoom(){
+    await exclusive(async()=>{
+      const name=getName(),code=$('join-code').value.trim().toUpperCase();
+      if(!/^[A-Z2-9]{6}$/.test(code))throw new Error('Voer een geldige kamercode van zes tekens in.');
+      await connectFirebase();
+      await fb.fs.runTransaction(fb.db,async tx=>{
+        const ref=roomRef(code),snap=await tx.get(ref);
+        if(!snap.exists())throw new Error('Geen kamer gevonden met deze code.');
+        const room=snap.data();if(room.version!==ROOM_VERSION)throw new Error('Deze kamer gebruikt een andere spelversie.');
+        const existing=room.participants.find(p=>p.uid===fb.uid);
+        if(existing)return;
+        if(room.status!=='LOBBY')throw new Error('Het spel is al gestart.');
+        if(room.participants.length>=PLAYERS.length)throw new Error('Deze kamer is vol.');
+        const available=PLAYERS.filter(p=>!room.participants.some(q=>q.slotId===p.id));
+        tx.update(ref,{participants:[...room.participants,{uid:fb.uid,name,slotId:pick(available).id}]});
+      });
+      watchRoom(code);
+    },'lobby-error');
+  }
+  function watchRoom(code){
+    unsubscribe?.();session.code=code;session.room=null;session.me=null;session.game=null;
+    session.flipped.clear();session.seenNotice=null;session.seenPrivate=null;
+    render();
+    unsubscribe=fb.fs.onSnapshot(roomRef(code),snap=>{
+      if(session.code!==code)return;
+      if(!snap.exists()){toast('Deze kamer bestaat niet meer.');clearRoom();return;}
+      const room=snap.data(),participant=room.participants.find(p=>p.uid===fb.uid);
+      if(!participant){toast('Je neemt niet meer deel aan deze kamer.');clearRoom();return;}
+      session.room=room;session.me=participant.slotId;session.game=room.status==='PLAYING'?room.game:null;
+      errorText('waiting-error');render();
+    },err=>{console.error(err);errorText('waiting-error','Verbinding met de kamer mislukt. Controleer Firebase en de beveiligingsregels.');toast('Verbinding met de kamer mislukt.');});
+  }
+  async function updateRoom(update){
+    const code=session.code;if(!code || !fb)return false;
+    return fb.fs.runTransaction(fb.db,async tx=>{
+      const ref=roomRef(code),snap=await tx.get(ref);
+      if(!snap.exists())throw new Error('De kamer is niet meer beschikbaar.');
+      const room=snap.data();
+      const participant=room.participants.find(p=>p.uid===fb.uid);
+      if(!participant)throw new Error('Je bent geen deelnemer van deze kamer.');
+      const patch=update(room,participant);if(!patch)return false;
+      tx.update(ref,patch);return true;
+    });
+  }
+  async function startRoom(){
+    await exclusive(async()=>{
+      const fill=$('fill-ai').checked;
+      await updateRoom((room)=>{
+        if(room.hostUid!==fb.uid || room.status!=='LOBBY')return null;
+        if(!fill){
+          const slots=room.participants.map(p=>p.slotId);
+          if(!slots.some(id=>roleOf(id)==='Weerwolven') || slots.filter(id=>roleOf(id)!=='Weerwolven').length<2)throw new Error('Zonder bots heb je minimaal een weerwolf en twee andere spelers nodig. Zet anders AI-spelers aan.');
+        }
+        return {status:'PLAYING',game:newGame(room.participants,fill)};
+      });
+    },'waiting-error');
+  }
+  function clearRoom(){
+    unsubscribe?.();unsubscribe=null;session.code=null;session.room=null;session.game=null;session.me=null;
+    session.flipped.clear();session.seenNotice=null;session.seenPrivate=null;render();
+  }
+  async function leaveRoom(){
+    await exclusive(async()=>{
+      await updateRoom((room)=>{
+        if(room.status!=='LOBBY')return null;
+        const remaining=room.participants.filter(p=>p.uid!==fb.uid);
+        return {participants:remaining,hostUid:room.hostUid===fb.uid?(remaining[0]?.uid||''):room.hostUid};
+      });
+      clearRoom();
+    },'waiting-error');
+  }
+  function isHost(){return !session.code || (session.room && session.room.hostUid===fb?.uid);}
+  function startSolo(){
+    try{
+      const name=getName(),slot=playerChoice($('role-select').value);
+      session.mode='AI';session.me=slot.id;session.game=newGame([{uid:'local',name,slotId:slot.id}],true);
+      session.flipped.clear();session.seenNotice=null;session.seenPrivate=null;
+      privateEvent(session.game,session.me,slot.icon,`Jouw geheime rol is ${slot.title} (${slot.role}).`);render();
+    }catch(err){errorText('lobby-error',err.message);}
+  }
+  async function dispatch(action,target=null,automatic=false){
+    const current=session.game;if(!current || session.busy)return false;
+    const expectedRound=current.round,expectedDeadline=current.deadline;
+    session.busy=true;updateButtons();
+    try{
+      if(session.code){
+        return await updateRoom((room,participant)=>{
+          if(room.status!=='PLAYING' || !room.game)return null;
+          const g=clone(room.game),now=stamp();
+          if(action==='next'){
+            if(room.hostUid!==fb.uid || g.round!==expectedRound || g.deadline!==expectedDeadline || (automatic && now<g.deadline) || (!automatic && g.hunterPending))return null;
+            return advance(g,now)?{game:g}:null;
+          }
+          if(action!=='chat' && (g.round!==expectedRound || now>=g.deadline))return null;
+          return applyAction(g,participant.slotId,action,target,now)?{game:g}:null;
+        });
+      }
+      if(action!=='next' && action!=='chat' && stamp()>=current.deadline)return false;
+      if(action==='next'){
+        if(!automatic && current.hunterPending)return false;
+        advance(current,stamp());
+      }else if(!applyAction(current,session.me,action,target,stamp()))return false;
+      render();return true;
+    }catch(err){toast(roomError(err));return false;}
+    finally{session.busy=false;updateButtons();}
+  }
+
+  // 05. Weergave. Kaarten worden met één functie voor beide rijen gemaakt.
+  function render(){
+    const g=session.game;
+    show('lobby-view',!g);show('game-view',Boolean(g));show('room-pill',Boolean(session.code));
+    $('room-pill').textContent=session.code?`Kamer ${session.code}`:'';
+    document.body.classList.toggle('night',g?.phase==='NACHT');
+    document.body.classList.toggle('in-game',Boolean(g));
+    if(g)renderGame(g);else renderLobby();
+    updateButtons();
+  }
+  function renderLobby(){
+    show('result',false);show('notice',false);show('emergency',false);show('header-timer',false);$('phase-pill').textContent='Wakkerdam';
+    show('setup',!session.code);show('waiting',Boolean(session.code));
+    if(session.code){
+      const roster=session.room?.participants||[];
+      $('waiting-code').textContent=session.code;$('roster-count').textContent=`Spelers (${roster.length}/14)`;
+      $('connection-state').textContent=session.room?'Live verbonden':'Verbinden';$('connection-state').classList.toggle('good',Boolean(session.room));
+      $('roster').innerHTML=roster.map(p=>`<div class="spread"><strong>${esc(p.name)}${p.uid===fb?.uid?' (Jij)':''}</strong><small>${p.uid===session.room.hostUid?'👑 Host':'Klaar'}</small></div>`).join('');
+      show('host-controls',Boolean(isHost() && session.room));show('waiting-note',!isHost());return;
+    }
+    const solo=session.mode==='AI';
+    for(const [id,active] of [['mode-ai',solo],['mode-friends',!solo],['create-tab',session.tab==='CREATE'],['join-tab',session.tab==='JOIN']]){
+      $(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));
+    }
+    show('ai-form',solo);show('friend-form',!solo);show('create-form',session.tab==='CREATE');show('join-form',session.tab==='JOIN');
+    show('firebase-note',!solo && !usableConfig());$('firebase-note').textContent='Online spelen vereist een Firebase-project. De solo-modus werkt direct, ook zonder internet.';
+  }
+  function renderCard(g,p,votes){
+    const id=p.id,me=id===session.me,active=g.active.includes(id),dead=!isAlive(g,id);
+    const visible=me || (active && dead) || (g.revealed[session.me]||[]).includes(id) || (roleOf(session.me)==='Weerwolven' && p.role==='Weerwolven');
+    const allowed=canPower(g,session.me,id);
+    const canVote=g.phase==='DAG' && !g.hunterPending && !dead && !me && isAlive(g,session.me);
+    const selected=g.ballots[session.me]===id;
+    const isLover=g.lovers.includes(id) && (g.lovers.includes(session.me) || roleOf(session.me)==='Cupido' || dead);
+    const isPrey=g.wolfTarget===id && ['Weerwolven','De heks'].includes(roleOf(session.me));
+    const badge=visible?p.badge:'❔';
+    const status=!active?'Speelt niet mee':dead?'Geëlimineerd':me?'Jouw kaart':g.humans.includes(id)?'Vriend':'Verborgen';
+    const flag=!active?'':dead?'💀':votes[id]?`<span class="count">${votes[id]}</span>`:me?'<span class="self">JIJ</span>':g.humans.includes(id)?'<span>VRIEND</span>':'';
+    const action=allowed?`<button class="card-action power" type="button" data-action="power" data-id="${id}">⚡ Gebruik kracht</button>`:canVote?`<button class="card-action${selected?' selected':''}" type="button" data-action="vote" data-id="${id}">${selected?'Gestemd ✓':'Stem'}</button>`:`<div class="card-status">${status}</div>`;
+    const tints={'Weerwolven':'#592329','Ziener':'#302a58','De heks':'#44264c','Cupido':'#57253c','Burgemeester':'#634321','Beschermengel':'#18394f','Jager':'#2d3f33'};
+    return `<article class="player-card${dead?' dead':''}${me?' mine':''}${allowed?' action':''}${session.flipped.has(id)?' flipped':''}" tabindex="0" data-card="${id}" aria-label="${esc(nameOf(g,id))}, ${esc(visible?p.role:status)}"><div class="card-inner"><div class="card-front"><div class="card-badges"><span>${badge}${isLover?' 💘':''}${isPrey?' 🎯':''}</span>${flag}</div><div class="avatar"${visible?` style="--avatar-tint:${tints[p.role]||'#384354'}"`:''}>${visible?p.svg:'<div class="unknown">👤</div>'}</div><div class="card-label"><strong>${esc(nameOf(g,id))}</strong><small>${visible?esc(p.icon+' '+p.title):'Geheime rol'}</small>${action}</div></div><div class="card-back"><span>THE DUTCH BETRAYAL</span><div class="wolf">🐺</div><span>Verborgen</span></div></div></article>`;
+  }
+  function renderRole(g){
+    const id=session.me,p=PLAYER_BY_ID[id];if(!p)return;
+    let hint=ROLE_HINTS[p.role]?.[g.phase==='NACHT'?0:1] || 'Ontmasker de weerwolven via de chat en de stemming.';
+    let extra='';
+    if(g.hunterPending===id)hint='Je bent uitgeschakeld. Kies nu één speler die je meeneemt.';
+    else if(!isAlive(g,id))hint='Je bent uitgeschakeld. Kijk toe hoe het dorp verder speelt.';
+    else if(p.role==='Cupido')hint=g.lovers.length===2?'De twee geliefden zijn gekoppeld.':`Kies twee geliefden (${g.lovers.length}/2).`;
+    else if(p.role==='De heks'){
+      extra=`<p class="muted">Levensdrank: ${g.witchSaveUsed?'gebruikt':'beschikbaar'}<br>Gifdrank: ${g.witchPoisonUsed?'gebruikt':'beschikbaar'}</p>`;
+      if(canSave(g,id))extra+=`<button type="button" class="btn primary full" data-action="save">🧪 Red ${esc(nameOf(g,g.wolfTarget))}</button>`;
+    }
+    if(g.acted[id] && g.phase==='NACHT')hint='Je hebt je nachtactie uitgevoerd.';
+    if(g.hunterPending && g.hunterPending!==id)hint='Wacht tot de Jager zijn laatste actie heeft uitgevoerd.';
+    $('my-role').innerHTML=`<div class="eyebrow">Jouw geheime rol</div><div class="portrait">${p.svg}</div><div><h2>${esc(p.icon+' '+p.title)}</h2><p class="muted">${esc(p.role)}</p></div><div class="role-info"><strong>Jouw opdracht</strong><p>${esc(hint)}</p>${extra}</div>`;
+  }
+  function renderGame(g){
+    const votes=tally(g),label=phaseLabel(g);
+    $('phase-pill').textContent=g.phase==='GAMEOVER'?'Afgelopen':label;
+    $('presenter-phase').textContent=g.hunterPending?'Jager aan zet':label;
+    $('next-phase').textContent=g.phase==='DAG'?'Stemming afronden':'Nacht afronden';
+    show('next-phase',Boolean(isHost()) && g.phase!=='GAMEOVER');
+    show('emergency',g.phase!=='GAMEOVER' && isAlive(g,session.me));
+    $('board-heading').textContent=g.hunterPending?'De Jager kiest zijn laatste doelwit.':g.phase==='NACHT'?'Nacht: klik op een beschikbare kaart om je kracht te gebruiken.':'Dag: stem op een verdachte of draai een kaart om.';
+    $('campfire-label').textContent=g.phase==='NACHT'?'NACHT IN WAKKERDAM':'DORPSKAMPVUUR';
+    $('alive').textContent=alive(g).length;
+    renderRole(g);
+    const renderRow=list=>list.map(p=>renderCard(g,p,votes)).join('');
+    $('cards-top').innerHTML=renderRow(PLAYERS.slice(0,7));$('cards-bottom').innerHTML=renderRow(PLAYERS.slice(7));
+    const personal=g.privateEvents[session.me]||[];
+    $('events').innerHTML=[...personal.slice(0,2),...g.events].slice(0,MAX_EVENTS).map(e=>`<div class="event ${esc(e.type)}">${esc(e.icon)} ${esc(e.text)}</div>`).join('');
+    $('chat-channel').textContent=session.code?`Kamer ${session.code}`:'Wakkerdam';
+    const chat=$('messages'),atBottom=chat.scrollHeight-chat.scrollTop-chat.clientHeight<45;
+    const html=g.messages.map(m=>`<div class="message ${esc(m.type)}"><strong>${esc(m.sender)}:</strong> ${esc(m.text)}</div>`).join('');
+    if(chat.innerHTML!==html){chat.innerHTML=html;if(atBottom)chat.scrollTop=chat.scrollHeight;}
+    if(g.announcement && session.seenNotice!==g.announcement.id){session.seenNotice=g.announcement.id;showNotice(g.announcement.title,g.announcement.text,g.announcement.type);}
+    if(personal[0] && personal[0].id!==session.seenPrivate){session.seenPrivate=personal[0].id;toast(personal[0].text,4400);}
+    show('result',g.phase==='GAMEOVER');
+    if(g.phase==='GAMEOVER'){
+      $('result-title').textContent=WIN_TEXT[g.winner]||'Het spel is afgelopen';
+      $('result-list').innerHTML=PLAYERS.filter(p=>g.active.includes(p.id)).map(p=>`<div class="spread"><span class="${isAlive(g,p.id)?'live-name':'dead-name'}">${esc(nameOf(g,p.id))}${p.id===session.me?' (Jij)':''}</span><span>${esc(p.icon+' '+p.title+' ('+p.role+')')}</span></div>`).join('');
+    }
+    updateClock();
+  }
+  function updateButtons(){
+    for(const id of ['create-form','join-form'])$(id).querySelector('button').disabled=session.busy||!usableConfig();
+    const start=$('host-controls').querySelector('button');start.disabled=session.busy||!session.room;
+    $('next-phase').disabled=session.busy||Boolean(session.game?.hunterPending);
+    $('emergency').disabled=session.busy||Boolean(session.game?.hunterPending);
+  }
+  function updateClock(){
+    const g=session.game;if(!g)return;
+    const seconds=Math.max(0,Math.ceil((g.deadline-stamp())/1000));
+    $('timer').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+    $('timer').classList.toggle('urgent',seconds<=10);
+    $('header-timer').textContent=$('timer').textContent;
+    $('header-timer').classList.toggle('urgent',seconds<=10);
+    show('header-timer',g.phase!=='GAMEOVER');
+    if(g.phase!=='GAMEOVER' && seconds===0 && isHost() && !session.busy)dispatch('next',null,true);
+  }
+  function showNotice(title,text,type='info'){
+    clearTimeout(noticeTimeout);$('notice').className=`notice ${type}`;$('notice-title').textContent=title;$('notice-text').textContent=text;show('notice',true);
+    noticeTimeout=setTimeout(()=>show('notice',false),5000);playSound(type);
+  }
+  function toast(text,duration=2800){clearTimeout(toastTimeout);$('toast').textContent=text;show('toast',true);toastTimeout=setTimeout(()=>show('toast',false),duration);}
+  function playSound(type){
+    if(!session.sound || !audioContext || audioContext.state!=='running')return;
+    const o=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
+    o.type='sine';o.frequency.setValueAtTime(type==='danger'?180:type==='night'?330:440,now);o.frequency.exponentialRampToValueAtTime(type==='danger'?90:220,now+.22);
+    gain.gain.setValueAtTime(.055,now);gain.gain.exponentialRampToValueAtTime(.001,now+.24);o.connect(gain);gain.connect(audioContext.destination);o.start(now);o.stop(now+.25);
+  }
+  async function copyRoom(){
+    if(!session.code)return;
+    try{await navigator.clipboard.writeText(session.code);toast('Kamercode gekopieerd.');}
+    catch{const input=document.createElement('textarea');input.value=session.code;document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy');}catch{}input.remove();toast(ok?'Kamercode gekopieerd.':`Kamercode: ${session.code}`);}
+  }
+  function flip(id){const card=document.querySelector(`[data-card="${id}"]`);if(!card)return;if(session.flipped.has(id))session.flipped.delete(id);else session.flipped.add(id);card.classList.toggle('flipped',session.flipped.has(id));}
+  function cardClick(id){if(!session.game)return;if(session.flipped.has(id)){flip(id);return;}if(canPower(session.game,session.me,id))dispatch('power',id);else flip(id);}
+
+  // 06. Decoratie, invoer en start.
+  function landscape(){
+    const trees=Array.from({length:18},(_,i)=>`<use href="#tree-shape" x="${i*85}" y="${520+(i%3)*22}" transform="translate(0 ${i%2*20})"/>`).join('');
+    const tulips=Array.from({length:34},(_,i)=>`<g transform="translate(${i*43} ${858+(i%4)*8})" fill="${i%3===0?'#9c343f':i%3===1?'#b47a34':'#602331'}"><path d="M0 0V-26" stroke="#145a3e" stroke-width="3"/><path d="M0-12Q-10-25-14-19Q-8-7 0-12" fill="#166548"/><path d="M-9-26Q-12-43-4-40L0-35 5-40Q13-43 9-26Q0-20-9-26Z"/></g>`).join('');
+    $('landscape').innerHTML=`<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><g id="tree-shape" fill="#080e18"><path d="M0 0-34 74H-17L-46 126H-9V173H9V126H46L17 74H34Z"/></g><g id="mill-shape"><path d="M-37 204H37L19 0H-19Z" fill="#080d15"/><path d="M-26 0 0-24 26 0Z" fill="#080d15"/></g><g id="sail-shape" fill="#090e17"><rect x="-4" y="-84" width="8" height="168"/><rect x="-84" y="-4" width="168" height="8"/><path d="M5-79H25V-20H5ZM-79-25H-20V-5H-79ZM-25 20H-5V79H-25ZM20 5H79V25H20Z"/></g></defs><circle class="moon" cx="720" cy="180" r="120"/><circle class="moon" cx="720" cy="180" r="100"/><path d="M0 680Q240 530 480 640T900 615T1440 620V900H0Z" fill="#0c1421"/>${trees}<g transform="translate(150 485)"><use href="#mill-shape"/><g class="mill-sail"><use href="#sail-shape"/></g><circle r="6" fill="#b07939"/></g><g transform="translate(1280 515) scale(.9)"><use href="#mill-shape"/><g class="mill-sail reverse"><use href="#sail-shape"/></g><circle r="6" fill="#b07939"/></g><path d="M0 740Q350 650 720 735T1440 720V900H0Z" fill="#080d15"/>${tulips}</svg>`;
+  }
+  function initialize(){
+    const options='<option value="RANDOM">🎲 Willekeurige geheime rol</option>'+PLAYERS.map(p=>`<option value="${esc(p.role)}">${esc(p.icon+' '+p.title+' ('+p.role+')')}</option>`).join('');
+    $('role-select').innerHTML=options;$('host-role').innerHTML=options;
+    $('presenter').innerHTML="<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M25 95 C25 70 35 62 50 62 C65 62 75 70 75 95 Z\" fill=\"#1e3a8a\" /><path d=\"M42 62 L50 85 L58 62 Z\" fill=\"#f8fafc\" /><circle cx=\"50\" cy=\"42\" r=\"18\" fill=\"#fca5a5\" /><path d=\"M32 36 Q50 18 68 36 Q65 25 50 24 Q35 25 32 36 Z\" fill=\"#451a03\" /><circle cx=\"44\" cy=\"40\" r=\"2\" fill=\"#0f172a\" /><circle cx=\"56\" cy=\"40\" r=\"2\" fill=\"#0f172a\" /><path d=\"M44 48 Q50 53 56 48\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2\" /><line x1=\"65\" y1=\"80\" x2=\"58\" y2=\"56\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" /><circle cx=\"57\" cy=\"54\" r=\"5\" fill=\"#94a3b8\" /></svg>";
+    landscape();
+    $('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(session.mode==='AI')startSolo();else if(session.tab==='CREATE')createRoom();else $('join-code').focus();}});
+    $('join-code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});
+    $('ai-form').addEventListener('submit',e=>{e.preventDefault();startSolo();});
+    $('create-form').addEventListener('submit',e=>{e.preventDefault();createRoom();});
+    $('join-form').addEventListener('submit',e=>{e.preventDefault();joinRoom();});
+    $('chat-form').addEventListener('submit',async e=>{e.preventDefault();const input=$('chat-text'),text=input.value.trim();if(!text)return;const ok=await dispatch('chat',text);if(ok && input.value.trim()===text){input.value='';$('messages').scrollTop=$('messages').scrollHeight;}input.focus();});
+    $('sound').addEventListener('click',()=>{session.sound=!session.sound;$('sound').textContent=session.sound?'🔊':'🔇';const label=session.sound?'Geluid uitschakelen':'Geluid inschakelen';$('sound').title=label;$('sound').setAttribute('aria-label',label);});
+    document.addEventListener('pointerdown',()=>{try{audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});}catch{}},{once:true});
+    document.addEventListener('click',e=>{
+      const button=e.target.closest('[data-action]');
+      if(button){
+        const action=button.dataset.action,id=button.dataset.id;
+        if(action==='mode-ai'||action==='mode-friends'){session.mode=action==='mode-ai'?'AI':'FRIENDS';errorText('lobby-error');renderLobby();updateButtons();}
+        else if(action==='create-tab'||action==='join-tab'){session.tab=action==='create-tab'?'CREATE':'JOIN';errorText('lobby-error');renderLobby();updateButtons();}
+        else if(action==='copy')copyRoom();else if(action==='start-room')startRoom();else if(action==='leave')leaveRoom();
+        else if(action==='restart'){clearRoom();session.busy=false;}
+        else dispatch(action,id);
+        return;
+      }
+      const card=e.target.closest('[data-card]');if(card)cardClick(card.dataset.card);
+    });
+    document.addEventListener('keydown',e=>{if(e.target.matches('[data-card]') && (e.key==='Enter'||e.key===' ')){e.preventDefault();cardClick(e.target.dataset.card);}});
+    window.addEventListener('beforeunload',e=>{if(session.game && session.game.phase!=='GAMEOVER'){e.preventDefault();e.returnValue='';}});
+    render();setInterval(updateClock,250);
+  }
+  initialize();
+  </script>
+</body>
+</html>
