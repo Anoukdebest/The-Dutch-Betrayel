@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API-testomgeving</title>
+  <style>
+    *{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f7f7f9;color:#20232b;margin:0}main{max-width:850px;margin:0 auto;padding:24px}h1{font-size:28px;margin:12px 0}h2{font-size:19px;margin:0 0 8px}a{color:#275aa5}section{border:1px solid #dedfe4;background:white;border-radius:12px;padding:18px;margin:14px 0}.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tests section{margin:0}button{background:#263f69;color:white;border:0;border-radius:8px;padding:11px 15px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f8;border-radius:8px;padding:12px;font-size:13px}textarea{width:100%;min-height:84px;font:inherit;padding:8px}input{font:inherit;padding:8px;max-width:100%}.pass{color:#166638}.fail{color:#a12727}.muted{color:#5d626c}#output[hidden]{display:none}
+  </style>
+</head>
+<body><main>
+  <a href="<?= appUrl ?>">Terug naar startpagina</a>
+  <h1>API-testomgeving</h1>
+  <p>Test de stemverwerking zonder het spelscherm. De server voert de acties uit en leest de opgeslagen gegevens opnieuw uit Google Sheets.</p>
+  <section><h2>Beginstand voor beide tests</h2><p>Vier fictieve spelers A, B, C en D. Iedereen leeft. Dag 1. Geen bots, dubbele stemmen, geliefden of eerdere stemmen.</p><p>Voer beide tests eerst uit. Als er later iets in de stemverwerking verandert, voer je dezelfde tests opnieuw uit.</p></section>
+  <div class="tests">
+    <section><h2>Gewone test</h2><p>A stemt op B. B, C en D stemmen op A.</p><p>Verwachting: A krijgt 3 stemmen, B krijgt 1 stem. A valt af. Er blijven 3 spelers over.</p><button data-test="gewoon">Voer gewone test uit</button></section>
+    <section><h2>Lastige test</h2><p>A en D stemmen op B. B en C stemmen op A.</p><p>Verwachting: A en B krijgen elk 2 stemmen. Niemand valt af. Er blijven 4 spelers over.</p><button data-test="lastig">Voer lastige test uit</button></section>
+  </div>
+  <p id="status" role="status" class="muted"></p>
+  <section id="output" hidden><h2 id="result"></h2><p id="compare"></p><details open><summary>JSON-antwoord van de API</summary><pre id="json"></pre></details><button id="copy">Kopieer JSON</button></section>
+  <section><h2>Eigen bijdrage aan Issue I</h2><p>Open jullie eerdere test in Issue E. Noteer de beginstand, invoer, verwachting en echte uitkomst. Vergelijk ook wat in de gedeelde chat staat. Voeg de JSON-uitkomst of relevante waarden toe en noteer welke versie je getest hebt.</p><p>Gebruik de twee vaste scenario's voor de hertest. Als je beginstand afwijkt van Issue E, leg dan uit waarom en voer de eerste test met deze beginstand opnieuw uit.</p><p><a href="https://github.com/Anoukdebest/The-Dutch-Betrayel/issues/8" target="_blank" rel="noopener">Issue E</a> en <a href="https://github.com/Anoukdebest/The-Dutch-Betrayel/issues/9" target="_blank" rel="noopener">Issue I</a></p></section>
+</main><script>
+'use strict';
+let last='';
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('[data-test]')];
+function execute(scenario){
+  buttons.forEach(b=>b.disabled=true);$('output').hidden=true;$('status').textContent='Test wordt uitgevoerd...';
+  google.script.run.withSuccessHandler(response=>{
+    buttons.forEach(b=>b.disabled=false);
+    if(!response.ok){$('status').textContent=response.error;return;}
+    const r=response.data;last=JSON.stringify(response,null,2);$('json').textContent=last;
+    $('status').textContent='Versie '+r.versie+'. Het resultaat staat ook in Testresultaten.';
+    $('result').textContent=(r.passed?'Geslaagd: ':'Mislukt: ')+r.scenario;
+    $('result').className=r.passed?'pass':'fail';
+    $('compare').textContent=`Verwacht: ${r.expected.levend} levend. Werkelijk: ${r.actual.levend} levend. Uitgeschakeld: ${r.actual.uitgeschakeld.join(', ')||'niemand'}.`;
+    $('output').hidden=false;
+  }).withFailureHandler(err=>{buttons.forEach(b=>b.disabled=false);$('status').textContent=err.message||'Verbindingsfout.';}).api({op:'quality',scenario});
+}
+buttons.forEach(b=>b.addEventListener('click',()=>execute(b.dataset.test)));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='Gekopieerd';}catch{const area=document.createElement('textarea');area.value=last;document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();$('copy').textContent=ok?'Gekopieerd':'Selecteer de JSON en kopieer handmatig';}});
+</script></body></html>

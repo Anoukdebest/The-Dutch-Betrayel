@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e19">
+  <title>Wakkerdam: The Dutch Betrayal</title>
+  <?!= include_('CSS') ?>
+</head>
+<body data-mode="<?= initialMode ?>">
+  <div id="landscape" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="row left"><a class="home" href="<?= appUrl ?>" title="Naar startpagina">&#8592; <span>Startpagina</span></a><button class="btn quiet icon-btn" id="sound" type="button" aria-label="Geluid uitschakelen" title="Geluid uitschakelen">🔊</button><button class="pill" id="room-pill" type="button" data-action="copy" hidden></button></div>
+    <div class="brand"><h1>THE DUTCH BETRAYAL</h1><small>Geïnspireerd op Weerwolven van Wakkerdam</small></div>
+    <div class="row right"><span class="pill" id="phase-pill">Wakkerdam</span><span class="pill" id="header-timer" hidden>00:45</span><button class="btn danger" id="emergency" type="button" data-action="emergency" hidden>🚨 Noodvergadering</button></div>
+  </header>
+  <main id="lobby-view" class="lobby-wrap">
+    <section class="lobby" aria-labelledby="lobby-title">
+      <div class="eyebrow">Welkom in Wakkerdam</div><h2 id="lobby-title">Begin je verhaal</h2><p class="intro">Kies je spelmodus en betreed het dorp.</p>
+      <div id="setup" class="stack">
+        <div class="field"><label for="name">1. Spelersnaam</label><input id="name" maxlength="18" autocomplete="nickname" placeholder="Kies een fictieve spelersnaam" required></div>
+        <div class="field"><label>2. Met wie speel je?</label><div class="choices"><button class="btn mode active" id="mode-ai" type="button" data-action="mode-ai" aria-pressed="true"><span class="symbol">🤖</span><strong>Met AI spelen</strong><small>Direct tegen bots</small></button><button class="btn mode" id="mode-friends" type="button" data-action="mode-friends" aria-pressed="false"><span class="symbol">👥</span><strong>Met vrienden</strong><small>Speel via een kamercode</small></button></div></div>
+        <form id="ai-form" class="stack"><p class="hint">Je krijgt een willekeurige geheime rol.</p><button class="btn primary full" type="submit">Start nacht 1</button></form>
+        <div id="friend-form" class="stack" hidden><div class="choices"><button class="btn active" id="create-tab" type="button" data-action="create-tab">Nieuwe kamer</button><button class="btn quiet" id="join-tab" type="button" data-action="join-tab">Deelnemen</button></div><div id="server-note" class="hint" hidden></div><form id="create-form" class="stack"><p class="hint">Iedereen krijgt bij de start een willekeurige geheime rol.</p><button class="btn primary full" type="submit">Kamer aanmaken</button></form><form id="join-form" class="stack" hidden><div class="field"><label for="join-code">Kamercode</label><input id="join-code" maxlength="6" autocomplete="off" placeholder="WAK842" required></div><button class="btn primary full" type="submit">Deelnemen met code</button></form></div>
+        <div id="lobby-error" class="error" role="alert" hidden></div>
+      </div>
+      <div id="waiting" class="stack" hidden>
+        <div class="eyebrow">Deel de kamercode</div><div class="spread"><span id="waiting-code" class="room-code"></span><button class="btn" type="button" data-action="copy">Kopieer</button></div><div class="spread"><strong id="roster-count">Spelers</strong><small id="connection-state">Verbinden</small></div><div id="roster" class="roster"></div>
+        <div id="host-controls" class="stack" hidden><label class="checkline"><input type="checkbox" id="fill-ai" checked> Vul lege plekken aan met AI-spelers. Zonder bots: minimaal vier spelers.</label><button class="btn primary full" type="button" data-action="start-room">Start spel met vrienden</button></div><p id="waiting-note" class="hint" hidden>Wachten tot de host het spel start. De timer loopt via de server.</p><div id="waiting-error" class="error" role="alert" hidden></div><button class="btn quiet full" type="button" data-action="leave">Terug naar modus kiezen</button>
+      </div>
+    </section>
+  </main>
+  <main id="game-view" class="game-layout" hidden>
+    <aside class="leftbar" aria-label="Jouw rol en spelbegeleiding">
+      <section class="panel presenter"><span class="eyebrow">Presentator</span><div class="portrait" id="presenter"></div><strong>Martijn Geritsen</strong><span id="presenter-phase" class="pill">Dag 1</span><button id="next-phase" class="btn full" type="button" data-action="next" style="margin-top:9px;font-size:11px">Stemming afronden</button></section>
+      <section class="panel role-panel" id="my-role"></section>
+    </aside>
+    <section class="panel board" aria-label="Spelerskaarten"><div class="board-heading" id="board-heading">Klik op een kaart om deze om te draaien.</div><div id="night-stage" class="night-stage" role="status" hidden></div><div id="cards-top" class="card-grid"></div><div class="fire-area" aria-hidden="true"><svg viewBox="0 0 110 86"><ellipse cx="55" cy="75" rx="38" ry="9" fill="#592e1d"/><path d="M20 74 87 58M24 58 86 74" stroke="#76502b" stroke-width="11" stroke-linecap="round"/><path class="fire-flame" d="M55 69C24 63 26 45 42 23Q39 43 50 42Q64 25 58 7C91 37 86 64 55 69Z" fill="#f07831"/><path class="fire-flame" d="M55 65Q37 58 47 43L53 49 64 32Q79 58 55 65Z" fill="#ffcb76"/><path d="M53 62Q48 53 57 47Q64 58 53 62Z" fill="#fff4d8"/></svg><span id="campfire-label">DORPSKAMPVUUR</span></div><div id="cards-bottom" class="card-grid"></div></section>
+    <aside class="rightbar" aria-label="Spelstatus en chat">
+      <p id="network-note" class="network-note" hidden></p><section class="panel status-grid"><div><div class="eyebrow">Tijd over</div><div id="timer" class="timer">00:45</div></div><div><div class="eyebrow">Levend</div><div id="alive" class="alive-count">14</div></div></section>
+      <section class="panel"><div class="spread"><h3>Gebeurtenissen</h3><span class="eyebrow">Live</span></div><div id="events" class="event-list" aria-live="polite"></div></section>
+      <section class="panel chat"><div class="chat-head spread"><h3>Chat</h3><small id="chat-channel">Wakkerdam</small></div><div id="messages" class="messages" role="log" aria-label="Chatberichten"></div><form id="chat-form" class="chat-input"><input id="chat-text" maxlength="300" autocomplete="off" placeholder="Typ een bericht" aria-label="Chatbericht"><button class="btn primary" type="submit" aria-label="Verstuur bericht">&#8594;</button></form></section>
+    </aside>
+  </main>
+  <div id="notice" class="notice" role="status" hidden><strong id="notice-title"></strong><p id="notice-text"></p></div>
+  <div id="result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden><section class="panel stack"><div class="eyebrow">Het spel is afgelopen</div><h2 id="result-title"></h2><p class="muted">Alle geheime rollen van Wakkerdam zijn onthuld.</p><div id="result-list" class="result-list"></div><button class="btn primary full" data-action="restart" type="button">Nieuw potje spelen</button><a class="btn quiet full" href="<?= appUrl ?>">Naar startpagina</a></section></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="error">Schakel JavaScript in om het spel te spelen.</p></noscript>
+  <script>
+  const CATALOG = <?!= catalogJson ?>;
+  const PLAYERS=CATALOG.players;
+  const PLAYER_BY_ID=Object.fromEntries(PLAYERS.map(p=>[p.id,p]));
+  const ROLE_HINTS=CATALOG.hints, WIN_TEXT=CATALOG.wins;
+  </script>
+  <?!= include_('JavaScript') ?>
+</body>
+</html>

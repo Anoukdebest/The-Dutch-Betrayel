@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e19">
+  <meta name="description" content="The Dutch Betrayal. Een Nederlands deductiespel geïnspireerd op Weerwolven van Wakkerdam.">
+  <title>The Dutch Betrayal</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a0e19;--gold:#f2bc63;--text:#f4efe6;--muted:#a8afbf;--line:#684821}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif;display:flex;flex-direction:column}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:2px solid #fff;outline-offset:5px}
+    header,main,footer{width:min(1120px,100%);margin:auto;padding-inline:clamp(20px,5vw,56px)}
+    header{display:flex;justify-content:space-between;align-items:center;padding-block:24px;gap:12px}
+    .brand{font:700 15px Georgia,serif;letter-spacing:.09em;color:var(--gold)}
+    .eyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.19em;color:var(--gold)}
+    main{position:relative;flex:1;display:grid;align-content:center;min-height:640px;padding-block:55px;isolation:isolate}
+    .scene{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 76% 32%,#8c4e2829,transparent 58%),linear-gradient(120deg,#0b1222,#111729 62%,#21151b);border:1px solid #ffffff0d}
+    .scene svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0e19fa 3%,#0a0e19c9 40%,#0a0e1920 75%),linear-gradient(0deg,#0a0e19 0%,transparent 40%)}
+    .hero{max-width:620px;position:relative}
+    h1{font:700 clamp(46px,7vw,87px)/.98 Georgia,serif;letter-spacing:-.045em;margin:19px 0 23px;text-wrap:balance;color:#fff4df}
+    h1 span{display:block;color:var(--gold)}
+    .intro{max-width:470px;color:#c5c6ce;font-size:clamp(15px,2vw,18px);margin:0 0 30px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;min-height:50px;border-radius:9px;font-weight:750;border:1px solid var(--line);transition:background .15s,transform .15s}
+    .button:hover{transform:translateY(-2px);background:#292016}
+    .primary{background:var(--gold);color:#25190d;border-color:var(--gold)}
+    .primary:hover{background:#ffcf80}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:55px;max-width:660px}
+    .features div{border-top:1px solid #a68b6050;padding-top:13px}
+    .features strong{display:block;color:#f5e6ca;font:700 23px Georgia,serif}
+    .features span{font-size:13px;color:var(--muted)}
+    footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);padding-block:23px;font-size:12px}
+    @media(max-width:650px){
+      header{padding-block:18px}
+      main{min-height:570px;padding-block:45px}
+      .scene{border-radius:0}
+      .scene:after{background:linear-gradient(90deg,#0a0e19ed,#0a0e1960),linear-gradient(0deg,#0a0e19,transparent 65%)}
+      .features{gap:10px;margin-top:40px}
+      .features strong{font-size:19px}
+      .features span{font-size:11px}
+      .actions a{flex:1;white-space:nowrap}
+      footer{padding-block:18px}
+    }
+  </style>
+</head>
+<body>
+  <header><span class="brand">THE DUTCH BETRAYAL</span><span class="eyebrow">Wakkerdam</span></header>
+  <main>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1120 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonGlow"><stop stop-color="#e7b969" stop-opacity=".36"/><stop offset="1" stop-color="#e7b969" stop-opacity="0"/></radialGradient>
+          <radialGradient id="fireGlow"><stop stop-color="#fa8b36" stop-opacity=".48"/><stop offset="1" stop-color="#fa8b36" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#141a27"/><stop offset="1" stop-color="#070a12"/></linearGradient>
+          <g id="mill"><path d="M-36 185H36L19 0H-19Z" fill="#090e18"/><path d="M-28 0 0-23 28 0Z" fill="#090e18"/><g fill="#090e18" transform="rotate(-35)"><rect x="-4" y="-92" width="8" height="184"/><rect x="-92" y="-4" width="184" height="8"/><path d="M6-87H25V-20H6ZM-87-25H-20V-6H-87ZM-25 20H-6V87H-25ZM20 6H87V25H20Z"/></g><circle r="8" fill="#b17937"/></g>
+          <g id="tree" fill="#0a0e17"><path d="M0 0-36 75H-18L-48 125H-9V160H9V125H48L18 75H36Z"/></g>
+        </defs>
+        <circle cx="827" cy="182" r="200" fill="url(#moonGlow)"/><circle cx="827" cy="182" r="91" fill="#c79c65" opacity=".55"/><circle cx="827" cy="182" r="80" fill="#d5b17d" opacity=".28"/>
+        <path d="M0 420Q180 342 405 418T820 400T1120 395V640H0Z" fill="url(#ground)"/>
+        <g opacity=".85"><use href="#tree" x="620" y="315"/><use href="#tree" x="1080" y="315"/><use href="#tree" x="1040" y="330" transform="scale(.98)"/><use href="#tree" x="532" y="331"/></g>
+        <use href="#mill" x="695" y="274"/><use href="#mill" x="1016" y="321" transform="translate(0 42) scale(1 .9)"/>
+        <path d="M0 502Q220 446 500 511T1120 487V640H0Z" fill="#0a0e17"/><ellipse cx="850" cy="522" rx="172" ry="92" fill="url(#fireGlow)"/>
+        <path d="M821 550 876 530M826 530 872 550" stroke="#50331e" stroke-width="10" stroke-linecap="round"/><path d="M850 541Q820 529 844 492Q844 516 855 488Q879 526 850 541Z" fill="#dd6a2b"/><path d="M850 537Q839 525 852 509Q863 530 850 537Z" fill="#ffe0a2"/>
+        <g fill="#a63e3e" opacity=".7"><path d="M694 601Q678 580 690 574L697 581 704 574Q717 590 694 601Z"/><path d="M740 588Q723 567 735 561L742 568 749 561Q763 577 740 588Z"/><path d="M1008 598Q990 577 1002 571L1009 578 1016 571Q1030 587 1008 598Z"/><path d="M1060 611Q1043 590 1055 584L1062 591 1069 584Q1083 600 1060 611Z"/></g>
+      </svg>
+    </div>
+    <section class="hero">
+      <p class="eyebrow">Vertrouwen is gevaarlijk</p>
+      <h1>The Dutch <span>Betrayal</span></h1>
+      <p class="intro">Een dorp vol geheimen. Ontmasker de weerwolf, gebruik je bijzondere rol en overleef de nacht. Wie vertrouw jij?</p>
+      <div class="actions">
+        <a class="button primary" href="<?= appUrl ?>?pagina=spel&amp;modus=ai">Speel nu <span aria-hidden="true">&#8594;</span></a>
+        <a class="button" href="<?= appUrl ?>?pagina=spel&amp;modus=vrienden">Met vrienden</a>
+      </div>
+      <div class="features"><div><strong>14</strong><span>Unieke karakters</span></div><div><strong>Dag &amp; nacht</strong><span>Stemmen en rolacties</span></div><div><strong>Solo of samen</strong><span>Bots of een eigen kamer</span></div></div>
+    </section>
+  </main>
+  <footer><span>Geïnspireerd op Weerwolven van Wakkerdam</span><span>Een Nederlands deductiespel</span> <a href="<?= appUrl ?>?pagina=kwaliteit">API-testomgeving</a></footer>
+</body>
+</html>
