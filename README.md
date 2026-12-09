@@ -12,9 +12,9 @@ Weerwolven met een nederlandse draai eraan
 - [M) Uitleg en samenwerking](https://github.com/Anoukdebest/The-Dutch-Betrayel/issues/10)
 
 ## Zo gebruik je het
-1. [Waar begin je? We beginnen bij het begin]
-2. [Wat doe je en wat zie je daarna? Je doet je taak en daarna zie je wat je kan doen.]
+1. [Je begint bij het inlog scherm, hier vul je je gebruikersnaam in.]
+2. [Daarna zit je in de game, je hebt een karakter bijvoorbeeld de zwarte tulp aangewezen gekregen. Bij het karakter die je bent horen bepaalde taken, deze kan je uitvoeren in de nacht. Als het weer dag is dan mag iedereen stemmen op wie ze denken dat de zwarte tulp is en voor die is het dus game over.]
 
 ## Code en demo
-- [Broncode](https://github.com/TEAM/REPO)
-- [Open de demo](https://JULLIE-DEMO)
+- [Broncode](https://github.com/Anoukdebest/The-Dutch-Betrayel)
+- [Open de demo](Link nieuwste versie)
